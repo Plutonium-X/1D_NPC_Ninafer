@@ -97,9 +97,9 @@ END
 IF ~See(Player1)
 !StateCheck(Player1,STATE_SLEEPING)
 AreaCheck("AR2100")
-Global("NinaBackground","LOCALS",1)~ THEN BEGIN NinaJonBackground
+Global("NinaBackground","GLOBAL",1)~ THEN BEGIN NinaJonBackground
   SAY @28
-IF ~~ THEN REPLY @29 DO ~SetGlobal("NinaBackground","LOCALS",2)~ GOTO HalfTruth END
+IF ~~ THEN REPLY @29 DO ~SetGlobal("NinaBackground","GLOBAL",2)~ GOTO HalfTruth END
 
 IF ~~ THEN BEGIN HalfTruth
   SAY @30
