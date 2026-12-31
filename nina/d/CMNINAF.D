@@ -317,7 +317,7 @@ Global("MystraQuest", "GLOBAL", 0)
 PartyHasItem("CMBOOK99")~ THEN BEGIN HappyNina
 SAY @96
 =
-@97 IF ~~ THEN EXIT
+@97 IF ~~ THEN DO ~SetGlobal("FoundThievesC","GLOBAL",2)~ EXIT
 END
 
 IF ~ReputationLT(Player1,2)
