@@ -194,7 +194,7 @@ EXTEND_BOTTOM ~AR0900.bcs~ ~nina/s/CAR0900.bcs~
 
 EXTEND_BOTTOM ~AR2000.bcs~ ~nina/s/CAR2000.bcs~
 
-COPY ~nina\s\cmninaf.bcs~ ~override~
+COMPILE ~nina\s\cmninaf.baf~
 
 COPY ~nina\s\CMSHAR1.bcs~ ~override~
 
