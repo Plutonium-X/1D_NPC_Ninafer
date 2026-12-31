@@ -42,7 +42,8 @@ BEGIN ~BCMNINAF~
 
 IF WEIGHT #0 
 ~See(Player1)
-!StateCheck(Player1,STATE_SLEEPING)
+!StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 Global("NinaChats1","LOCALS",0)
 TimeGT(5)
 TimeLT(9)
@@ -67,7 +68,8 @@ END
 
 IF WEIGHT #1 
 ~See(Player1)
-!StateCheck(Player1,STATE_SLEEPING)
+!StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 Global("NinaChats2","LOCALS",0)
 AreaType(CITY)
 ~ THEN BEGIN NinaCity
@@ -95,11 +97,12 @@ IF ~~ THEN BEGIN NC4
 END
 
 IF ~See(Player1)
-!StateCheck(Player1,STATE_SLEEPING)
+!StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 AreaCheck("AR2100")
-Global("NinaBackground","LOCALS",1)~ THEN BEGIN NinaJonBackground
+Global("NinaBackground","GLOBAL",1)~ THEN BEGIN NinaJonBackground
   SAY @28
-IF ~~ THEN REPLY @29 DO ~SetGlobal("NinaBackground","LOCALS",2)~ GOTO HalfTruth END
+IF ~~ THEN REPLY @29 DO ~SetGlobal("NinaBackground","GLOBAL",2)~ GOTO HalfTruth END
 
 IF ~~ THEN BEGIN HalfTruth
   SAY @30
@@ -123,7 +126,8 @@ END
 
 IF  
 ~See(Player1)
-!StateCheck(Player1,STATE_SLEEPING)
+!StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 Global("NinaDrowChat","LOCALS", 0)
 Global("PlayerLooksLikeDrow","GLOBAL",1)~ THEN BEGIN NinaHatesDrow
   SAY @36
@@ -144,8 +148,8 @@ IF ~InParty("Korgan")
 InParty("cmninaf")
 See("Korgan")
 See("cmninaf")
-!StateCheck("Korgan",STATE_SLEEPING)
-!StateCheck("cmninaf",STATE_SLEEPING)
+!StateCheck("Korgan",CD_STATE_NOTVALID)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
 Global("NinaKorganTalk1","LOCALS",0)~ THEN BCMNINAF VileDwarf
 @41
 DO ~SetGlobal("NinaKorganTalk1","LOCALS",1)~
@@ -169,8 +173,8 @@ InParty("cmninaf")
 See("Mazzy")
 See("cmninaf")
 AreaCheck("AR2000")
-!StateCheck("Mazzy",STATE_SLEEPING)
-!StateCheck("cmninaf",STATE_SLEEPING)
+!StateCheck("Mazzy",CD_STATE_NOTVALID)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
 Global("NinaMazzyTalk1","LOCALS",0)~ THEN BMAZZY Gods
 @48 DO ~SetGlobal("NinaMazzyTalk1","LOCALS",1)~
 ==BCMNINAF
@@ -196,8 +200,8 @@ InParty("cmninaf")
 Global("AnomenIsKnight","GLOBAL",1)
 See("Anomen")
 See("cmninaf")
-!StateCheck("Anomen",STATE_SLEEPING)
-!StateCheck("cmninaf",STATE_SLEEPING)
+!StateCheck("Anomen",CD_STATE_NOTVALID)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
 Global("NinaAnomenTalk1","LOCALS",0)~ THEN BCMNINAF AnomenKnight
 @56
 DO ~SetGlobal("NinaAnomenTalk1","LOCALS",1)~
@@ -217,8 +221,8 @@ InParty("cmninaf")
 AreaType("Outdoor")
 See("Jaheira")
 See("cmninaf")
-!StateCheck("Jaheira",STATE_SLEEPING)
-!StateCheck("cmninaf",STATE_SLEEPING)
+!StateCheck("Jaheira",CD_STATE_NOTVALID)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
 Global("NinaJaheiraTalk1","LOCALS",0)~ THEN BJAHEIR TreeHugging
 @61 DO ~SetGlobal("NinaJaheiraTalk1","LOCALS",1)~
 ==BCMNINAF
@@ -231,8 +235,10 @@ EXIT
 
 CHAIN IF
 ~InParty("cmninaf")
+InParty("Keldorn")
 See("cmninaf")
-!StateCheck("cmninaf",STATE_SLEEPING)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
+!StateCheck("Keldorn",CD_STATE_NOTVALID)
 Global("NinaKeldornTalk1","LOCALS",0)~ THEN BKELDOR Fighters
 @66 DO ~SetGlobal("NinaKeldornTalk1","LOCALS",1)~
 == BCMNINAF @67 
@@ -247,11 +253,13 @@ EXIT
 
 
 CHAIN IF ~InParty("Minsc")
+InParty("cmninaf")
 See("Minsc")
 CombatCounter(0)
 HPPercentLT("Minsc",20)
 !HP("Minsc",1)
-!StateCheck("Minsc",STATE_SLEEPING)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
+!StateCheck("Minsc",CD_STATE_NOTVALID)
 Global("NinaMinsc1","LOCALS",0)~ THEN BCMNINAF MinscWounded
 @75 DO ~SetGlobal("NinaMinsc1", "LOCALS", 1)~
 == BMINSC @76
@@ -263,8 +271,10 @@ Global("NinaMinsc1","LOCALS",0)~ THEN BCMNINAF MinscWounded
 EXIT
 
 CHAIN IF ~InParty("Imoen2")
+InParty("cmninaf")
 See("Imoen2")
-!StateCheck("Imoen2",STATE_SLEEPING)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
+!StateCheck("Imoen2",CD_STATE_NOTVALID)
 Global("NinaImoenTalk1","LOCALS",0)~ THEN BCMNINAF ImoenChat
 @82 DO ~SetGlobal("NinaImoenTalk1","LOCALS",1)~
 == IMOEN2J @83 
@@ -317,7 +327,7 @@ Global("MystraQuest", "GLOBAL", 0)
 PartyHasItem("CMBOOK99")~ THEN BEGIN HappyNina
 SAY @96
 =
-@97 IF ~~ THEN EXIT
+@97 IF ~~ THEN DO ~SetGlobal("FoundThievesC","GLOBAL",2)~ EXIT
 END
 
 IF ~ReputationLT(Player1,2)

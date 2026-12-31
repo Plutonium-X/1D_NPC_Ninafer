@@ -2,7 +2,7 @@ BEGIN ~CMSHAR1~
 
 IF ~True()~ THEN BEGIN Shar1
   SAY @0
-IF ~~ THEN REPLY @1 DO ~SetGlobal("FoundThievesC","LOCALS",1)~ GOTO BiteMe
+IF ~~ THEN REPLY @1 DO ~SetGlobal("FoundThievesC","GLOBAL",1)~ GOTO BiteMe
 IF ~~ THEN REPLY @2 GOTO GoAway
 END
 
