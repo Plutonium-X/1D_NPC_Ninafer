@@ -43,6 +43,7 @@ BEGIN ~BCMNINAF~
 IF WEIGHT #0 
 ~See(Player1)
 !StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 Global("NinaChats1","LOCALS",0)
 TimeGT(5)
 TimeLT(9)
@@ -68,6 +69,7 @@ END
 IF WEIGHT #1 
 ~See(Player1)
 !StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 Global("NinaChats2","LOCALS",0)
 AreaType(CITY)
 ~ THEN BEGIN NinaCity
@@ -96,6 +98,7 @@ END
 
 IF ~See(Player1)
 !StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 AreaCheck("AR2100")
 Global("NinaBackground","GLOBAL",1)~ THEN BEGIN NinaJonBackground
   SAY @28
@@ -124,6 +127,7 @@ END
 IF  
 ~See(Player1)
 !StateCheck(Player1,CD_STATE_NOTVALID)
+!StateCheck(Myself,CD_STATE_NOTVALID)
 Global("NinaDrowChat","LOCALS", 0)
 Global("PlayerLooksLikeDrow","GLOBAL",1)~ THEN BEGIN NinaHatesDrow
   SAY @36
@@ -231,8 +235,10 @@ EXIT
 
 CHAIN IF
 ~InParty("cmninaf")
+InParty("Keldorn")
 See("cmninaf")
 !StateCheck("cmninaf",CD_STATE_NOTVALID)
+!StateCheck("Keldorn",CD_STATE_NOTVALID)
 Global("NinaKeldornTalk1","LOCALS",0)~ THEN BKELDOR Fighters
 @66 DO ~SetGlobal("NinaKeldornTalk1","LOCALS",1)~
 == BCMNINAF @67 
@@ -247,10 +253,12 @@ EXIT
 
 
 CHAIN IF ~InParty("Minsc")
+InParty("cmninaf")
 See("Minsc")
 CombatCounter(0)
 HPPercentLT("Minsc",20)
 !HP("Minsc",1)
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
 !StateCheck("Minsc",CD_STATE_NOTVALID)
 Global("NinaMinsc1","LOCALS",0)~ THEN BCMNINAF MinscWounded
 @75 DO ~SetGlobal("NinaMinsc1", "LOCALS", 1)~
@@ -263,7 +271,9 @@ Global("NinaMinsc1","LOCALS",0)~ THEN BCMNINAF MinscWounded
 EXIT
 
 CHAIN IF ~InParty("Imoen2")
+InParty("cmninaf")
 See("Imoen2")
+!StateCheck("cmninaf",CD_STATE_NOTVALID)
 !StateCheck("Imoen2",CD_STATE_NOTVALID)
 Global("NinaImoenTalk1","LOCALS",0)~ THEN BCMNINAF ImoenChat
 @82 DO ~SetGlobal("NinaImoenTalk1","LOCALS",1)~
